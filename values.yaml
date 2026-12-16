@@ -331,7 +331,7 @@ externalSecretsOperator:
     provider:
     # The provider can be aws, gcpsm, switch the enable flag to true for the provider you want to use.
       aws:
-        enable: true
+        enable: false
         #role: iam-role   #USE IF REQUIRED.
         service: SecretsManager
         region: ap-southeast-2
@@ -358,3 +358,14 @@ externalSecretsOperator:
           secretAccessKeySecretRef:
             name: gcpsm-secret
             key:  secret-access-credentials
+
+      vault:
+        enable: true
+        server: "https://secrets.XXXXXXXX"
+        path: "XXXXX"
+        version: "v2"
+        auth:
+          kubernetes:
+            enable: true
+            mountPath: "XXXXXX"
+            role: "default"
