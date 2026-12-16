@@ -28,13 +28,13 @@ spec:
       annotations: 
         {{ .Values.annotationsCrane.syntax | toYaml | nindent 8 -}}
       {{ end }}
-    {{- if .Values.non_privilege_pod_crane.enable }}
-    securityContext:
-      {{- toYaml .Values.non_privilege_pod_crane.podSecurityContext | nindent 4 }}
-    {{- end }}    
     spec:
       serviceAccountName: {{ template "blazemeter-crane.serviceAccountName" . }}
       automountServiceAccountToken: true
+      {{- if .Values.non_privilege_pod_crane.enable }}
+      securityContext:
+        {{- toYaml .Values.non_privilege_pod_crane.podSecurityContext | nindent 8 }}
+      {{- end }}
       {{ if .Values.nodeSelectorCrane.enable | default false }}
       nodeSelector:
         {{ .Values.nodeSelectorCrane.syntax | toYaml | nindent 8 }}      
